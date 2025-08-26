@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Test</title>
+</head>
+<body>
+    <h1>Audio System Test</h1>
+    <button id="testBtn">Test Audio Context</button>
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('testBtn').addEventListener('click', async () => {
+            const result = document.getElementById('result');
+            
+            try {
+                // Test audio context creation
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)({
+                    sampleRate: 16000
+                });
+                result.innerHTML += '<p>✓ AudioContext created successfully</p>';
+                
+                // Test microphone access
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    audio: {
+                        sampleRate: 16000,
+                        channelCount: 1,
+                        echoCancellation: true,
+                        noiseSuppression: true
+                    }
+                });
+                result.innerHTML += '<p>✓ Microphone access granted</p>';
+                
+                // Test Web Audio API processing
+                const source = audioContext.createMediaStreamSource(stream);
+                const processor = audioContext.createScriptProcessor(4096, 1, 1);
+                
+                processor.onaudioprocess = (event) => {
+                    const inputData = event.inputBuffer.getChannelData(0);
+                    // Test PCM conversion
+                    const int16Array = new Int16Array(inputData.length);
+                    for (let i = 0; i < inputData.length; i++) {
+                        const sample = Math.max(-1, Math.min(1, inputData[i]));
+                        int16Array[i] = sample * 0x7FFF;
+                    }
+                };
+                
+                source.connect(processor);
+                processor.connect(audioContext.destination);
+                
+                result.innerHTML += '<p>✓ Audio processing pipeline set up</p>';
+                result.innerHTML += '<p>🎤 Recording test audio...</p>';
+                
+                // Test for 2 seconds then stop
+                setTimeout(() => {
+                    processor.disconnect();
+                    source.disconnect();
+                    stream.getTracks().forEach(track => track.stop());
+                    audioContext.close();
+                    result.innerHTML += '<p>✓ All audio tests completed successfully!</p>';
+                }, 2000);
+                
+            } catch (error) {
+                result.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk to Rev</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <div class="revolt-logo">
+                <h1>REVOLT</h1>
+                <p>MOTORS</p>
+            </div>
+        </div>
+        
+        <div class="chat-section">
+            <div class="rev-avatar">
+                <div class="avatar-circle">
+                    <span>REV</span>
+                </div>
+            </div>
+            
+            <div class="status" id="status">Talk to Rev</div>
+            
+            <div class="talk-button">
+                <button id="talkBtn" class="talk-btn">
+                    <div class="mic-icon"></div>
+                    <span class="talk-text">Talk to Rev</span>
+                </button>
+            </div>
+            
+            <div class="audio-visualizer" id="visualizer">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="auto"></audio>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

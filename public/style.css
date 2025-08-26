@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow: hidden;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.logo-section {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+}
+
+.revolt-logo h1 {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ff6b35;
+    letter-spacing: 3px;
+    margin-bottom: -5px;
+}
+
+.revolt-logo p {
+    font-size: 0.8em;
+    color: #ff6b35;
+    letter-spacing: 2px;
+    font-weight: 300;
+}
+
+.chat-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.rev-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+    transition: all 0.3s ease;
+}
+
+.avatar-circle.speaking {
+    animation: pulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 50px rgba(255, 107, 53, 0.6);
+}
+
+.status {
+    font-size: 1.5em;
+    color: #fff;
+    text-align: center;
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+.status.listening {
+    color: #4caf50;
+    opacity: 1;
+}
+
+.status.speaking {
+    color: #ff6b35;
+    opacity: 1;
+}
+
+.status.error {
+    color: #f44336;
+    opacity: 1;
+}
+
+.talk-button {
+    display: flex;
+    justify-content: center;
+}
+
+.talk-btn {
+    background: transparent;
+    border: 2px solid #ff6b35;
+    color: #ff6b35;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.talk-btn:hover {
+    background: #ff6b35;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+}
+
+.talk-btn.active {
+    background: #ff6b35;
+    color: #fff;
+    animation: pulse-button 2s ease-in-out infinite;
+}
+
+.mic-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: currentColor;
+    position: relative;
+}
+
+.mic-icon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 12px;
+    background: #1a1a1a;
+    border-radius: 4px;
+}
+
+.talk-text {
+    font-size: 1em;
+}
+
+.audio-visualizer {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    height: 60px;
+    margin-top: 20px;
+}
+
+.audio-visualizer.active {
+    display: flex;
+}
+
+.wave {
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    border-radius: 2px;
+    animation: wave 1.2s ease-in-out infinite;
+}
+
+.wave:nth-child(2) { animation-delay: 0.1s; }
+.wave:nth-child(3) { animation-delay: 0.2s; }
+.wave:nth-child(4) { animation-delay: 0.3s; }
+.wave:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes wave {
+    0%, 100% { 
+        height: 20px;
+        opacity: 0.5;
+    }
+    50% { 
+        height: 50px;
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 50px rgba(255, 107, 53, 0.6);
+    }
+}
+
+@keyframes pulse-button {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 107, 53, 0.6);
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-section {
+        top: 20px;
+        left: 20px;
+    }
+    
+    .revolt-logo h1 {
+        font-size: 2em;
+    }
+    
+    .avatar-circle {
+        width: 100px;
+        height: 100px;
+        font-size: 1.2em;
+    }
+    
+    .status {
+        font-size: 1.2em;
+    }
+    
+    .talk-btn {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+}
